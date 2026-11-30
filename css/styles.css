@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  --color-teal: #347d7d;
+  --color-teal-deep: #245c61;
+  --color-coral: #f48b7b;
+  --color-sand: #e8d4b2;
+  --color-blush: #fceff0;
+  --color-sky: #b7d9e8;
+  --color-ink: #333638;
+  --color-paper: #fffdfb;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+a { color: inherit; }
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--color-sand);
+}
+.brand { display: grid; color: var(--color-teal-deep); text-decoration: none; line-height: 1; }
+.brand__name { font-family: var(--font-display); font-size: 1.65rem; letter-spacing: .08em; }
+.brand__subtitle { font-family: var(--font-display); font-size: 1.05rem; font-style: italic; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+nav a { color: var(--color-teal-deep); text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+.hero {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 10vw, 8rem);
+  background: var(--color-blush);
+  text-align: center;
+}
+.eyebrow { color: var(--color-teal); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2 { color: var(--color-teal-deep); font-family: var(--font-display); font-weight: 500; line-height: 1.15; }
+h1 { max-width: 14ch; margin: .5rem auto 1rem; font-size: clamp(2.5rem, 7vw, 5rem); }
+h2 { margin: .35rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
+.hero__text { max-width: 42rem; margin: 0 auto 1.5rem; }
+.button { display: inline-block; padding: .75rem 1.2rem; border-radius: 999px; background: var(--color-teal-deep); color: white; font-weight: 700; text-decoration: none; }
+.button:hover, .button:focus-visible { background: var(--color-teal); }
+.content-section { padding: 4rem clamp(1.25rem, 10vw, 8rem); }
+.content-section--soft { background: #f5faf9; }
+.content-section > p:last-child { max-width: 44rem; }
+.site-footer { padding: 1.25rem; background: var(--color-teal-deep); color: white; text-align: center; }
+.site-footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  .site-header { align-items: flex-start; flex-direction: column; }
+  nav { gap: .75rem 1rem; }
+}
