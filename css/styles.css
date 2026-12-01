@@ -99,3 +99,5 @@ h2 { margin: .35rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
   .site-footer__inner { align-items: flex-start; flex-direction: column; }
   .footer-nav { justify-content: flex-start; }
 }
+
+.page-note { margin: 1.5rem auto 0 !important; color: var(--color-teal-deep); }

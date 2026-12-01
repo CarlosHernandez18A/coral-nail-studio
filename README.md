@@ -9,6 +9,11 @@ Sitio web académico para Coral Nail Studio, desarrollado por el Grupo E para la
 - `galeria.html`: galería de trabajos.
 - `nosotros.html`: información del estudio.
 - `contacto.html`: canales de contacto.
+- `reservas.html`: solicitud y coordinación de citas.
+- `precios.html`: consulta de tarifas.
+- `cuidados.html`: consejos para el cuidado de uñas.
+- `preguntas-frecuentes.html`: respuestas a dudas comunes.
+- `opiniones.html`: experiencias de clientas.
 - `css/styles.css`: estilos, diseño adaptable y variables de color.
 - `js/script.js`: comportamiento e interacciones de JavaScript.
 - `assets/images/`: logotipo y fotografías autorizadas.
