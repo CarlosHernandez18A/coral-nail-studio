@@ -4,7 +4,11 @@ Sitio web académico para Coral Nail Studio, desarrollado por el Grupo E para la
 
 ## Estructura
 
-- `index.html`: estructura y contenido de la página.
+- `index.html`: página de inicio.
+- `servicios.html`: información de servicios.
+- `galeria.html`: galería de trabajos.
+- `nosotros.html`: información del estudio.
+- `contacto.html`: canales de contacto.
 - `css/styles.css`: estilos, diseño adaptable y variables de color.
 - `js/script.js`: comportamiento e interacciones de JavaScript.
 - `assets/images/`: logotipo y fotografías autorizadas.

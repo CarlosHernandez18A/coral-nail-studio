@@ -3,53 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sitio web de Coral Nail Studio, Tela, Atlántida.">
-  <title>Coral Nail Studio</title>
+  <meta name="description" content="Conoce Coral Nail Studio en Tela, Atlántida. Explora sus servicios, galería y medios de contacto.">
+  <meta name="theme-color" content="#245c61">
+  <title>Inicio | Coral Nail Studio</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Coral Nail Studio, inicio">
+    <a class="brand" href="index.html" aria-label="Coral Nail Studio, inicio">
       <span class="brand__name">CORAL</span>
       <span class="brand__subtitle">Nail Studio</span>
     </a>
-    <nav aria-label="Navegación principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#galeria">Galería</a>
-      <a href="#contacto">Contacto</a>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="hero" id="inicio">
       <p class="eyebrow">Coral Nail Studio · Tela, Atlántida</p>
       <h1>Un espacio para consentir tus manos</h1>
-      <p class="hero__text">Aquí irá una presentación breve del salón, sus servicios y su estilo.</p>
-      <a class="button" href="#servicios">Conoce los servicios</a>
+      <p class="hero__text">Descubre el estilo de Coral Nail Studio y encuentra inspiración para tu próxima visita.</p>
+      <a class="button" href="servicios.html">Explorar servicios</a>
     </section>
 
-    <section class="content-section" id="servicios">
-      <p class="eyebrow">Lo que ofrecemos</p>
-      <h2>Servicios</h2>
-      <p>Agregaremos aquí la lista de servicios y precios cuando estén confirmados por el salón.</p>
+    <section class="content-section intro-section">
+      <p class="eyebrow">Bienvenida</p>
+      <h2>Tu momento de cuidado personal</h2>
+      <p>Conoce el estudio, consulta los servicios disponibles y mira algunos de sus trabajos.</p>
+      <div class="section-links">
+        <a class="text-link" href="nosotros.html">Conoce el estudio <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="galeria.html">Ver galería <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <section class="content-section content-section--soft" id="galeria">
-      <p class="eyebrow">Nuestro trabajo</p>
-      <h2>Galería</h2>
-      <p>Las fotografías autorizadas del salón se organizarán en esta sección.</p>
-    </section>
-
-    <section class="content-section" id="contacto">
-      <p class="eyebrow">Estamos para ayudarte</p>
-      <h2>Contacto</h2>
-      <p>Pronto agregaremos los canales de contacto y los datos aprobados por Coral Nail Studio.</p>
+    <section class="content-section content-section--soft home-cta">
+      <p class="eyebrow">¿Lista para tu próxima visita?</p>
+      <h2>Consulta y comunícate con Coral Nail Studio</h2>
+      <a class="button" href="contacto.html">Ir a contacto</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> Coral Nail Studio</p>
+    <div class="site-footer__inner">
+      <a class="brand brand--footer" href="index.html" aria-label="Coral Nail Studio, inicio">
+        <span class="brand__name">CORAL</span>
+        <span class="brand__subtitle">Nail Studio</span>
+      </a>
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+          <a href="index.html">Inicio</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="galeria.html">Galería</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="contacto.html">Contacto</a>
+      </nav>
+      <a class="footer-social" href="https://www.instagram.com/coralnailstudio.hn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <p class="site-footer__copyright">© <span id="year"></span> Coral Nail Studio</p>
   </footer>
 </body>
 </html>
