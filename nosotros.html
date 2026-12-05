@@ -16,18 +16,38 @@
       <span class="brand__name">CORAL</span>
       <span class="brand__subtitle">Nail Studio</span>
     </a>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="index.html">Inicio</a>
-      <a href="servicios.html">Servicios</a>
-      <a href="galeria.html">Galería</a>
-      <a href="nosotros.html" aria-current="page">Nosotros</a>
-      <a href="reservas.html">Reservas</a>
-      <a href="precios.html">Precios</a>
-      <a href="cuidados.html">Cuidados</a>
-      <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
-      <a href="opiniones.html">Opiniones</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
+<nav class="site-nav" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <div class="nav-group">
+        <a href="servicios.html">Servicios</a>
+        <button type="button"
+                class="nav-toggle"
+                aria-label="Submenú de Servicios"
+                aria-expanded="false"
+                aria-controls="submenu-servicios">
+        </button>
+        <div class="nav-submenu" id="submenu-servicios" hidden>
+            <a href="galeria.html">Galería</a>
+            <a href="precios.html">Precios</a>
+            <a href="cuidados.html">Cuidados</a>
+        </div>
+    </div>
+    <div class="nav-group">
+        <a href="nosotros.html" aria-current="page">Nosotros</a>
+        <button type="button"
+                class="nav-toggle"
+                aria-label="Submenú de Nosotros"
+                aria-expanded="false"
+                aria-controls="submenu-nosotros">
+        </button>
+        <div class="nav-submenu" id="submenu-nosotros" hidden>
+            <a href="opiniones.html">Opiniones</a>
+            <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
+        </div>
+    </div>
+    <a href="contacto.html">Contacto</a>
+    <a href="reservas.html" class="nav-reservas">Reservas</a>
+</nav>
   </header>
 
   <main id="contenido">

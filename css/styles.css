@@ -405,3 +405,167 @@ h2 { margin: .35rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
     min-height: 110px;
   }
 }
+
+/* Menú desplegable */
+
+.site-nav {
+    gap: .5rem clamp(.6rem, 2vw, 1.8rem);
+}
+
+.site-nav > a,
+.nav-group > a {
+    font-size: 1.15rem;
+}
+
+.nav-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .15rem;
+}
+
+/* Botón del desplegable */
+
+.nav-toggle {
+    border: 0;
+    background: transparent;
+    color: var(--color-teal-deep);
+    cursor: pointer;
+    font: inherit;
+    min-width: 32px;
+    min-height: 40px;
+}
+
+/* Flecha del menú */
+
+.nav-toggle::after {
+    content: "";
+    display: inline-block;
+    width: .45rem;
+    height: .45rem;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: rotate(45deg);
+    vertical-align: .2em;
+}
+
+.nav-toggle[aria-expanded="true"]::after {
+    transform: rotate(225deg);
+}
+
+/* Accesibilidad */
+
+.nav-toggle:focus-visible,
+.site-nav a:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+}
+
+/* Contenedor del submenú */
+
+.nav-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 13rem;
+    padding: .4rem;
+    background: var(--color-paper);
+    border: 1px solid var(--color-sand);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgb(36 92 97 / 12%);
+    z-index: 51;
+}
+
+.nav-submenu[hidden] {
+    display: none;
+}
+
+.nav-submenu a {
+    display: block;
+    padding: .55rem .75rem;
+    font-size: 1rem;
+}
+
+.nav-submenu a:hover,
+.nav-submenu a:focus-visible {
+    background: var(--color-blush);
+}
+
+.nav-group:has(.nav-submenu [aria-current="page"]) > a {
+    font-weight: 700;
+}
+
+/* Botón de reservas */
+
+.site-nav .nav-reservas {
+    background: var(--color-teal-deep);
+    color: white;
+    padding: .45rem .95rem;
+    border-radius: 999px;
+}
+
+.site-nav .nav-reservas:hover {
+    background: var(--color-teal);
+}
+
+/* Adaptación para tablets */
+
+@media (max-width: 800px) {
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .75rem;
+    }
+
+    .site-nav {
+        width: 100%;
+        gap: .4rem .85rem;
+    }
+
+    .site-nav > a,
+    .nav-group > a {
+        font-size: 1rem;
+    }
+
+    .nav-submenu {
+        min-width: 0;
+        width: max-content;
+        max-width: calc(100vw - 3rem);
+    }
+
+    .nav-group:nth-child(3) .nav-submenu {
+        left: auto;
+        right: 0;
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 480px) {
+
+    .site-nav {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .nav-group {
+        flex-wrap: wrap;
+    }
+
+    .nav-submenu {
+        position: static;
+        width: 100%;
+        max-width: none;
+        box-shadow: none;
+    }
+
+    .site-nav .nav-reservas {
+        justify-self: start;
+    }
+
+    .site-header {
+        position: relative;
+    }
+}

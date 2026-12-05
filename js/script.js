@@ -75,3 +75,83 @@
     }
   });
 })();
+
+// Menú desplegable
+
+(function () {
+
+    const nav = document.querySelector('.site-nav');
+
+    if (!nav) return;
+
+    const toggles = Array.from(
+        nav.querySelectorAll('.nav-toggle')
+    );
+
+    // Abrir o cerrar un submenú
+
+    function setOpen(button, open) {
+
+        button.setAttribute('aria-expanded', String(open));
+
+        document.getElementById(
+            button.getAttribute('aria-controls')
+        ).hidden = !open;
+    }
+
+    // Detectar clic en las flechas
+
+    toggles.forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const open =
+                button.getAttribute('aria-expanded') !== 'true';
+
+            toggles.forEach(other => setOpen(other, false));
+
+            setOpen(button, open);
+        });
+    });
+
+    // Cerrar al hacer clic fuera del menú
+
+    document.addEventListener('click', event => {
+
+        toggles.forEach(button => {
+
+            if (!button.closest('.nav-group').contains(event.target)) {
+                setOpen(button, false);
+            }
+        });
+    });
+
+    // Cerrar cuando el foco salga del submenú
+
+    nav.addEventListener('focusout', event => {
+
+        toggles.forEach(button => {
+
+            if (!button.closest('.nav-group').contains(event.relatedTarget)) {
+                setOpen(button, false);
+            }
+        });
+    });
+
+    // Cerrar con la tecla Escape
+
+    nav.addEventListener('keydown', event => {
+
+        if (event.key !== 'Escape') return;
+
+        const button = toggles.find(item =>
+            item.getAttribute('aria-expanded') === 'true'
+        );
+
+        if (button) {
+            setOpen(button, false);
+            button.focus();
+        }
+    });
+
+})();
