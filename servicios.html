@@ -8,6 +8,76 @@
   <title>Servicios | Coral Nail Studio</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/script.js" defer></script>
+  <style>
+    .content-section .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      max-width: 84rem;
+      margin: 0 auto 3rem;
+    }
+
+    .content-section .service-card {
+      background: #ffffff;
+      border: 1px solid var(--color-sand);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 18px rgb(36 92 97 / 7%);
+    }
+
+    .service-card__body h2 {
+      color: var(--color-teal-deep);
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 0 0 0.65rem;
+    }
+
+    .service-card__body p {
+      margin: 0 0 0.9rem;
+      line-height: 1.6;
+    }
+
+    .service-card__body ul {
+      padding-left: 1.15rem;
+      margin: 0;
+      color: var(--color-ink);
+      font-size: 0.95rem;
+    }
+
+    .service-card__body li + li {
+      margin-top: 0.35rem;
+    }
+
+    .services-cta {
+      text-align: center;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    .services-cta__actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .content-section .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+        max-width: 60rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .content-section .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 34rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -34,14 +104,85 @@
     <section class="page-hero">
       <p class="eyebrow">Lo que ofrecemos</p>
       <h1>Servicios</h1>
-      <p>Encuentra aquí los servicios de Coral Nail Studio y consulta sus detalles antes de reservar.</p>
+      <p>Conoce los servicios de uñas y cuidado de manos en Coral Nail Studio en Tela, Atlántida, y comunícate para consultar disponibilidad.</p>
     </section>
-    <section class="content-section narrow-section">
-      <div class="notice-panel">
-        <span class="notice-panel__mark" aria-hidden="true">✦</span>
-        <h2>Información en actualización</h2>
-        <p>La lista de servicios, precios y duración se agregará cuando el salón confirme los datos. Para consultar opciones y disponibilidad, comunícate directamente con Coral Nail Studio.</p>
-        <a class="button" href="contacto.html">Consultar por contacto</a>
+
+    <section class="content-section">
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-card__body">
+            <h2>Manicure Clásico y Spa</h2>
+            <p>Limpieza profunda de cutícula, limado según la forma deseada, exfoliación suave e hidratación de manos.</p>
+            <ul>
+              <li>Cuidado enfocado en la uña natural</li>
+              <li>Acabado limpio y uniforme</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__body">
+            <h2>Gel Semipermanente</h2>
+            <p>Esmaltado con curado en lámpara LED y acabado brillante, pensado para acompañar tu rutina diaria.</p>
+            <ul>
+              <li>Amplia variedad de tonos y acabados</li>
+              <li>Aplicación cuidada sobre la uña</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__body">
+            <h2>Uñas Acrílicas y Polygel</h2>
+            <p>Extensiones y estructuras adaptadas al largo y forma que prefieras, con preparación previa de la uña.</p>
+            <ul>
+              <li>Opciones: esculturales o con tip</li>
+              <li>Incluye preparación y acabado protector</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__body">
+            <h2>Nail Art y Diseño Personalizado</h2>
+            <p>Diseños a mano alzada, efecto ojo de gato, francés moderno, chrome, pedrería y detalles minimalistas.</p>
+            <ul>
+              <li>Diferentes niveles de detalle</li>
+              <li>Personalizado según tu referencia</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__body">
+            <h2>Pedicure Estético</h2>
+            <p>Cuidado completo para pies con limpieza de cutículas, limado, retiro de durezas e hidratación profunda.</p>
+            <ul>
+              <li>Disponible con esmaltado tradicional o gel</li>
+              <li>Herramientas esterilizadas en cada cita</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__body">
+            <h2>Retiro Seguro y Mantenimiento</h2>
+            <p>Remoción cuidadosa de gel o acrílico y servicio de mantenimiento para conservar el estado de tus uñas.</p>
+            <ul>
+              <li>Retoque y revisión periódica del set</li>
+              <li>Incluye aceite nutritivo de cutícula</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="services-cta">
+        <p>¿Quieres consultar disponibilidad o resolver dudas antes de tu visita? Escríbenos o revisa ejemplos en la galería.</p>
+        <div class="services-cta__actions">
+          <a class="button" href="reservas.html">Reservar cita</a>
+          <a class="button" href="contacto.html">Contacto</a>
+          <a class="button" href="galeria.html">Ver galería</a>
+        </div>
       </div>
     </section>
   </main>
@@ -53,17 +194,17 @@
         <span class="brand__subtitle">Nail Studio</span>
       </a>
       <nav class="footer-nav" aria-label="Navegación del pie de página">
-      <a href="index.html">Inicio</a>
-      <a href="servicios.html" aria-current="page">Servicios</a>
-      <a href="galeria.html">Galería</a>
-      <a href="nosotros.html">Nosotros</a>
-      <a href="reservas.html">Reservas</a>
-      <a href="precios.html">Precios</a>
-      <a href="cuidados.html">Cuidados</a>
-      <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
-      <a href="opiniones.html">Opiniones</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html" aria-current="page">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="precios.html">Precios</a>
+        <a href="cuidados.html">Cuidados</a>
+        <a href="preguntas-frecuentes.html">Preguntas frecuentes</a>
+        <a href="opiniones.html">Opiniones</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
       <a class="footer-social" href="https://www.instagram.com/coralnailstudio.hn/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
     <p class="site-footer__copyright">© <span id="year"></span> Coral Nail Studio</p>

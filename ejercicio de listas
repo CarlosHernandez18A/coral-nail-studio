@@ -1,0 +1,19 @@
+<h1>Listados de Compras y Empresa</h1>
+
+<h2>1. Listado de Compras de Supermercado</h2>
+<ul>
+    <li>Frutas y verduras</li>
+    <li>Lácteos y huevos</li>
+    <li>Granos básicos </li>
+    <li>Carnes y pollo</li>
+    <li>Productos de limpieza</li>
+</ul>
+
+<h2>2. Pasos para Crear una Empresa en Honduras</h2>
+<ol>
+    <li>Definir la estructura legal .</li>
+    <li>Elaborar la escritura constitutiva con un notario.</li>
+    <li>Inscribir la empresa en el Registro Mercantil.</li>
+    <li>Obtener el RTN en el SAR.</li>
+    <li>Tramitar el permiso de operación en la alcaldía municipal.</li>
+</ol>
