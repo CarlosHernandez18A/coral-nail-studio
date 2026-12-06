@@ -178,11 +178,19 @@
   const priceField = document.getElementById("servicePriceField");
   const descriptionField = document.getElementById("serviceDescriptionField");
   const emailField = document.getElementById("bookingEmail");
+  const phoneField = document.getElementById("bookingPhone");
   const replyToField = document.getElementById("bookingReplyTo");
   const bookingForm = document.querySelector(".booking-form");
   const nextPageField = document.getElementById("bookingNextPage");
   const dateField = document.getElementById("bookingDate");
   const timeField = document.getElementById("bookingTime");
+
+  if (phoneField) {
+    phoneField.addEventListener("input", () => {
+      const numericValue = phoneField.value.replace(/[^0-9]/g, "");
+      if (phoneField.value !== numericValue) phoneField.value = numericValue;
+    });
+  }
 
   // El estudio atiende de lunes a sábado entre las 8:00 a. m. y las 5:00 p. m.
   if (dateField && timeField && bookingForm) {

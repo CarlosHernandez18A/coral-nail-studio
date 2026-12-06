@@ -96,7 +96,7 @@
             </div>
             <div class="form-field">
               <label for="bookingPhone">Número de teléfono</label>
-              <input id="bookingPhone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" minlength="8" maxlength="18" placeholder="+504 0000-0000" required>
+              <input id="bookingPhone" name="telefono" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" placeholder="00000000" title="Escribe exactamente 8 dígitos, sin espacios ni símbolos" required>
             </div>
             <div class="form-field">
               <label for="bookingDate">Fecha de la cita</label>
