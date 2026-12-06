@@ -107,6 +107,22 @@ h2 { margin: .35rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
 .about-accent span:last-child { font-size: 1.8rem; font-style: italic; }
 .about-logo { display: grid; place-items: center; min-height: 18rem; padding: 1.25rem; border: 1px solid var(--color-sand); background: white; }
 .about-logo img { display: block; width: min(100%, 26rem); height: auto; border-radius: 50%; }
+.location-section { max-width: 76rem; margin: 0 auto; }
+.location-heading { margin-bottom: 1.5rem; text-align: center; }
+.location-heading h2 { margin-bottom: .5rem; }
+.location-heading > p:last-child { margin: 0 auto; }
+.location-card { overflow: hidden; border: 1px solid var(--color-sand); border-radius: 1.25rem; background: #f5faf9; box-shadow: 0 8px 26px rgb(36 92 97 / 7%); }
+.location-card__details { display: flex; align-items: center; gap: 1rem; padding: 1.25rem clamp(1rem, 3vw, 2rem); }
+.location-pin { display: grid; flex: 0 0 2.8rem; width: 2.8rem; height: 2.8rem; place-items: center; border-radius: 50%; background: var(--color-blush); color: var(--color-coral); font-size: 1.75rem; }
+.location-card__label { margin: 0 0 .15rem; color: var(--color-teal); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.location-card address { color: var(--color-teal-deep); font-style: normal; font-weight: 700; }
+.location-link { flex: 0 0 auto; margin-left: auto; color: var(--color-teal-deep); font-weight: 700; text-decoration-color: var(--color-coral); text-underline-offset: .25em; }
+.location-map { height: clamp(17rem, 38vw, 26rem); border-top: 1px solid var(--color-sand); background: var(--color-blush); }
+.location-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 560px) {
+  .location-card__details { align-items: flex-start; flex-wrap: wrap; }
+  .location-link { margin-left: 3.8rem; }
+}
 .contact-location { margin-top: 1.5rem; color: var(--color-teal-deep); font-weight: 700; }
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-top: 1.75rem; }
 .contact-action { display: flex; align-items: center; gap: .8rem; min-width: min(100%, 17rem); padding: .85rem 1rem; border: 1px solid var(--color-sand); border-radius: 1rem; background: var(--color-paper); color: var(--color-teal-deep); text-align: left; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
