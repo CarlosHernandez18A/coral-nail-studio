@@ -77,7 +77,7 @@
         <form class="booking-form" action="https://formsubmit.co/studiocoralnail@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Nueva solicitud de cita | Coral Nail Studio">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_autoresponse" value="Hola, recibimos tu solicitud de cita en Coral Nail Studio. La fecha y hora solicitadas aún no están confirmadas. Nuestro equipo revisará la disponibilidad y se comunicará contigo por correo o WhatsApp para confirmar tu cita. ¡Gracias por elegirnos!">
+          <input type="hidden" name="_autoresponse" value="Hola, recibimos tu solicitud de cita en Coral Nail Studio. La cita aún está pendiente. Debes confirmar tu reserva por WhatsApp al +504 8814-3409 para que se lleve a cabo. Si no la confirmas, la solicitud se cancelará. ¡Gracias por elegirnos!">
           <input type="hidden" name="_next" id="bookingNextPage" value="">
           <input type="text" name="_honey" class="booking-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_replyto" id="bookingReplyTo">
@@ -115,10 +115,10 @@
                 <option value="esmaltado-semipermanente">Esmaltado semipermanente — HNL 300.00</option>
                 <option value="bano-acrilico">Baño de acrílico sobre uña natural — HNL 300.00</option>
                 <option value="unas-soft-gel">Uñas Soft Gel — HNL 400.00</option>
-                <option value="disenos-mano-alzada">Diseños a mano alzada — HNL 300.00</option>
+                <option value="disenos-mano-alzada">Diseños a mano alzada — Desde HNL 300.00*</option>
                 <option value="pedicura-spa">Pedicura Spa con esmaltado en gel — HNL 600.00</option>
                 <option value="unas-acrilicas-cover">Uñas acrílicas cover o sencillas — HNL 400.00</option>
-                <option value="unas-acrilicas-disenos">Uñas acrílicas con diseños personalizados — HNL 450.00</option>
+                <option value="unas-acrilicas-disenos">Uñas acrílicas con diseños personalizados — Desde HNL 450.00*</option>
                 <option value="keratin-frances">Keratin en gel más francés — HNL 350.00</option>
                 <option value="keratin-gel">Keratin en gel — HNL 300.00</option>
               </select>
@@ -135,8 +135,12 @@
             </div>
           </article>
 
+          <label class="booking-policy">
+            <input type="checkbox" name="politica_confirmacion_whatsapp" value="Acepto confirmar por WhatsApp" required>
+            <span>Entiendo que mi solicitud no confirma la cita. Debo confirmar la reserva por WhatsApp para que se lleve a cabo; de lo contrario, se cancelará.</span>
+          </label>
           <button class="button booking-submit" type="submit">Enviar solicitud de cita</button>
-          <p class="booking-note">Horario de atención: lunes a sábado, de 8:00 a. m. a 5:00 p. m. Recibirás un correo de confirmación de recepción. La cita quedará pendiente hasta que el estudio confirme la disponibilidad por correo o WhatsApp.</p>
+          <p class="booking-note">Horario de atención: lunes a sábado, de 8:00 a. m. a 5:00 p. m. Recibirás un correo para confirmar la recepción de tu solicitud. La cita se realizará únicamente después de confirmar por <a href="https://wa.me/50488143409" target="_blank" rel="noopener noreferrer">WhatsApp de Coral Nail Studio</a>.</p>
         </form>
       </div>
     </section>

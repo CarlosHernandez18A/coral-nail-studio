@@ -671,3 +671,29 @@ h2 { margin: .35rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
 @media (prefers-reduced-motion: reduce) {
   .page-loader, .page-loader__logo, .page-loader__track span { animation: none; transition-duration: .01ms; }
 }
+
+
+/* Catálogo, horario y preguntas frecuentes */
+.price-section { max-width: 78rem; margin: 0 auto; }
+.price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+.price-card { overflow: hidden; border: 1px solid var(--color-sand); border-radius: 1rem; background: white; box-shadow: 0 6px 18px rgb(36 92 97 / 7%); }
+.price-card > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.price-card__body { display: flex; flex-direction: column; gap: .45rem; padding: 1.1rem 1.2rem 1.25rem; }
+.price-card__body h2 { margin: 0; font-size: 1.4rem; }
+.price-card__body p { margin: 0; }
+.price-card__amount { margin-top: .35rem !important; color: var(--color-teal-deep); font-size: 1.2rem; font-weight: 700; }
+.price-disclaimer { max-width: 55rem; margin: 1.5rem auto; color: #667; text-align: center; }
+.price-action { margin: 1.5rem 0 0; text-align: center; }
+.hours-panel { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; padding: 1.1rem 1.5rem; border: 1px solid var(--color-sand); border-radius: 1rem; background: var(--color-blush); }
+.hours-panel__icon { color: var(--color-coral); font-size: 2rem; line-height: 1; }
+.hours-panel__label { margin: 0; color: var(--color-teal); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hours-panel p:last-child { margin: .15rem 0 0; }
+.faq-section { max-width: 58rem; margin: 0 auto; }
+.faq-list { display: grid; gap: .85rem; }
+.faq-item { border: 1px solid var(--color-sand); border-radius: .9rem; background: white; }
+.faq-item summary { padding: 1.1rem 1.25rem; color: var(--color-teal-deep); font-weight: 700; cursor: pointer; }
+.faq-item p { margin: 0; padding: 0 1.25rem 1.2rem; }
+.booking-policy { display: flex; align-items: flex-start; gap: .7rem; margin-top: 1.4rem; color: var(--color-teal-deep); font-size: .95rem; }
+.booking-policy input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin-top: .25rem; accent-color: var(--color-teal); }
+@media (max-width: 850px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } }

@@ -22,4 +22,4 @@ Sitio web académico para Coral Nail Studio, desarrollado por el Grupo E para la
 
 Abre esta carpeta en Visual Studio Code y ejecuta `index.html` con la extensión Live Server, o ábrelo directamente en un navegador.
 
-Los datos de servicios, precios y contacto se completarán después de confirmarlos con Coral Nail Studio.
+Los precios publicados en `precios.html` se transcribieron del catálogo de WhatsApp recibido. El horario es de lunes a sábado, de 8:00 a. m. a 5:00 p. m. La solicitud de reserva queda pendiente hasta que la clienta confirme por WhatsApp.

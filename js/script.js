@@ -129,7 +129,7 @@
     "disenos-mano-alzada": {
       name: "Diseños a mano alzada",
       description: "Diseños personalizados sobre base en gel o acrílico. El precio puede variar según la base elegida.",
-      price: "HNL 300.00*",
+      price: "Desde HNL 300.00*",
       emailPrice: "HNL 300.00; puede variar según la base (gel o acrílico)",
       image: "assets/images/catalogo-diseno-mano-alzada.jpg"
     },
@@ -150,7 +150,7 @@
     "unas-acrilicas-disenos": {
       name: "Uñas acrílicas con diseños personalizados",
       description: "Diseños personalizados. El precio puede variar según la complejidad del diseño.",
-      price: "HNL 450.00*",
+      price: "Desde HNL 450.00*",
       emailPrice: "HNL 450.00; puede variar según la complejidad del diseño",
       image: "assets/images/catalogo-unas-acrilicas-diseno.jpg"
     },
