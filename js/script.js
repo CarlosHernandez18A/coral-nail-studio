@@ -1,3 +1,25 @@
+// Pantalla de carga compartida
+(function () {
+  const loader = document.getElementById("pageLoader");
+  if (!loader) return;
+
+  const startedAt = performance.now();
+  let dismissed = false;
+
+  function dismissLoader() {
+    if (dismissed) return;
+    dismissed = true;
+    const remaining = Math.max(0, 650 - (performance.now() - startedAt));
+    window.setTimeout(() => {
+      loader.classList.add("is-hidden");
+      window.setTimeout(() => loader.remove(), 400);
+    }, remaining);
+  }
+
+  if (document.readyState === "complete") dismissLoader();
+  else window.addEventListener("load", dismissLoader, { once: true });
+  window.setTimeout(dismissLoader, 2500);
+})();
 (function () {
   const yearEl = document.getElementById("year");
   if (yearEl) {
