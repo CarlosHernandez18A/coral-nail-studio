@@ -98,6 +98,184 @@
   });
 })();
 
+// Vista del servicio elegido y datos que acompañan la solicitud de reserva
+(function () {
+  const serviceSelect = document.getElementById("bookingService");
+  const servicePreview = document.getElementById("servicePreview");
+  if (!serviceSelect || !servicePreview) return;
+
+  const services = {
+    "esmaltado-semipermanente": {
+      name: "Esmaltado semipermanente",
+      description: "Contamos con variedad de colores, desde tonos naturales hasta opciones más intensas.",
+      price: "HNL 300.00",
+      emailPrice: "HNL 300.00",
+      image: "assets/images/catalogo-esmaltado-semipermanente.jpg"
+    },
+    "bano-acrilico": {
+      name: "Baño de acrílico sobre tu uña natural",
+      description: "Refuerza tus uñas con un baño de acrílico y ayuda a evitar que se quiebren.",
+      price: "HNL 300.00",
+      emailPrice: "HNL 300.00",
+      image: "assets/images/catalogo-bano-acrilico.jpg"
+    },
+    "unas-soft-gel": {
+      name: "Uñas Soft Gel",
+      description: "Una opción ligera y natural para realzar tus uñas.",
+      price: "HNL 400.00",
+      emailPrice: "HNL 400.00",
+      image: "assets/images/catalogo-unas-soft-gel.jpg"
+    },
+    "disenos-mano-alzada": {
+      name: "Diseños a mano alzada",
+      description: "Diseños personalizados sobre base en gel o acrílico. El precio puede variar según la base elegida.",
+      price: "HNL 300.00*",
+      emailPrice: "HNL 300.00; puede variar según la base (gel o acrílico)",
+      image: "assets/images/catalogo-diseno-mano-alzada.jpg"
+    },
+    "pedicura-spa": {
+      name: "Pedicura Spa con esmaltado en gel",
+      description: "El catálogo también ofrece pedicura tradicional y pedicura con baño de acrílico; los precios de esas opciones varían.",
+      price: "HNL 600.00",
+      emailPrice: "HNL 600.00",
+      image: "assets/images/catalogo-pedicura-spa.jpg"
+    },
+    "unas-acrilicas-cover": {
+      name: "Uñas acrílicas cover o sencillas",
+      description: "Una opción sencilla y elegante para lucir tus uñas.",
+      price: "HNL 400.00",
+      emailPrice: "HNL 400.00",
+      image: "assets/images/catalogo-unas-acrilicas-cover.jpg"
+    },
+    "unas-acrilicas-disenos": {
+      name: "Uñas acrílicas con diseños personalizados",
+      description: "Diseños personalizados. El precio puede variar según la complejidad del diseño.",
+      price: "HNL 450.00*",
+      emailPrice: "HNL 450.00; puede variar según la complejidad del diseño",
+      image: "assets/images/catalogo-unas-acrilicas-diseno.jpg"
+    },
+    "keratin-frances": {
+      name: "Keratin en gel más francés",
+      description: "Uñas elegantes con un diseño clásico que nunca pasa de moda.",
+      price: "HNL 350.00",
+      emailPrice: "HNL 350.00",
+      image: "assets/images/catalogo-keratin-frances.jpg"
+    },
+    "keratin-gel": {
+      name: "Keratin en gel",
+      description: "Ayuda a fortalecer tus uñas.",
+      price: "HNL 300.00",
+      emailPrice: "HNL 300.00",
+      image: "assets/images/catalogo-keratin-gel.jpg"
+    }
+  };
+
+  const previewImage = document.getElementById("servicePreviewImage");
+  const previewName = document.getElementById("servicePreviewName");
+  const previewDescription = document.getElementById("servicePreviewDescription");
+  const previewPrice = document.getElementById("servicePreviewPrice");
+  const nameField = document.getElementById("serviceNameField");
+  const priceField = document.getElementById("servicePriceField");
+  const descriptionField = document.getElementById("serviceDescriptionField");
+  const emailField = document.getElementById("bookingEmail");
+  const replyToField = document.getElementById("bookingReplyTo");
+  const bookingForm = document.querySelector(".booking-form");
+  const nextPageField = document.getElementById("bookingNextPage");
+  const dateField = document.getElementById("bookingDate");
+  const timeField = document.getElementById("bookingTime");
+
+  // El estudio atiende de lunes a sábado entre las 8:00 a. m. y las 5:00 p. m.
+  if (dateField && timeField && bookingForm) {
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 10);
+    dateField.min = localToday;
+
+    function updateAvailableHours() {
+      timeField.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+
+      if (!dateField.value) {
+        placeholder.textContent = "Selecciona primero una fecha";
+        timeField.append(placeholder);
+        timeField.disabled = true;
+        return;
+      }
+
+      const selectedDate = new Date(`${dateField.value}T12:00:00`);
+      if (selectedDate.getDay() === 0) {
+        placeholder.textContent = "El estudio no atiende los domingos";
+        timeField.append(placeholder);
+        timeField.disabled = true;
+        dateField.setCustomValidity("Selecciona un día de lunes a sábado.");
+        return;
+      }
+
+      dateField.setCustomValidity("");
+      placeholder.textContent = "Selecciona una hora";
+      timeField.append(placeholder);
+      timeField.disabled = false;
+
+      for (let hour = 8; hour <= 17; hour += 1) {
+        const option = document.createElement("option");
+        const value = `${String(hour).padStart(2, "0")}:00`;
+        const displayHour = hour % 12 || 12;
+        const period = hour < 12 ? "a. m." : "p. m.";
+        option.value = value;
+        option.textContent = `${displayHour}:00 ${period}`;
+        timeField.append(option);
+      }
+    }
+
+    dateField.addEventListener("input", updateAvailableHours);
+    dateField.addEventListener("change", updateAvailableHours);
+    bookingForm.addEventListener("submit", (event) => {
+      if (nextPageField) {
+        nextPageField.value = new URL("confirmacion-reserva.html", window.location.href).href;
+      }
+      const selectedDate = dateField.value ? new Date(`${dateField.value}T12:00:00`) : null;
+      if (!selectedDate || selectedDate.getDay() === 0 || !timeField.value) {
+        event.preventDefault();
+        if (selectedDate?.getDay() === 0) {
+          dateField.setCustomValidity("Selecciona un día de lunes a sábado.");
+          dateField.reportValidity();
+        } else {
+          timeField.reportValidity();
+        }
+      }
+    });
+  }
+
+  serviceSelect.addEventListener("change", () => {
+    const service = services[serviceSelect.value];
+    if (!service) return;
+
+    previewImage.src = service.image;
+    previewImage.alt = service.name;
+    previewName.textContent = service.name;
+    previewDescription.textContent = service.description;
+    previewPrice.textContent = service.price;
+    nameField.value = service.name;
+    priceField.value = service.emailPrice;
+    descriptionField.value = service.description;
+    servicePreview.hidden = false;
+  });
+
+  if (emailField && replyToField) {
+    emailField.addEventListener("input", () => {
+      replyToField.value = emailField.value;
+    });
+    if (bookingForm) {
+      bookingForm.addEventListener("submit", () => {
+        replyToField.value = emailField.value;
+      });
+    }
+  }
+})();
+
 // Menú desplegable
 
 (function () {
