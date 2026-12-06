@@ -108,6 +108,23 @@ h2 { margin: .35rem 0 1rem; font-size: clamp(2rem, 4vw, 3rem); }
 .about-logo { display: grid; place-items: center; min-height: 18rem; padding: 1.25rem; border: 1px solid var(--color-sand); background: white; }
 .about-logo img { display: block; width: min(100%, 26rem); height: auto; border-radius: 50%; }
 .contact-location { margin-top: 1.5rem; color: var(--color-teal-deep); font-weight: 700; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-top: 1.75rem; }
+.contact-action { display: flex; align-items: center; gap: .8rem; min-width: min(100%, 17rem); padding: .85rem 1rem; border: 1px solid var(--color-sand); border-radius: 1rem; background: var(--color-paper); color: var(--color-teal-deep); text-align: left; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.contact-action:hover, .contact-action:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(36 92 97 / 10%); }
+.contact-action__icon { display: grid; flex: 0 0 2.6rem; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 50%; background: var(--color-blush); color: var(--color-coral); font-size: 1.7rem; line-height: 1; }
+.contact-action--whatsapp .contact-action__icon { background: #e8f4ef; color: var(--color-teal); }
+.contact-action__copy { display: grid; gap: .12rem; }
+.contact-action__copy strong { font-size: .98rem; }
+.contact-action__copy span { color: #667; font-size: .8rem; }
+.contact-action__arrow { margin-left: auto; color: var(--color-coral); font-size: 1.2rem; }
+.instagram-section { text-align: center; }
+.instagram-section h2 { margin-bottom: .5rem; }
+.instagram-intro, .instagram-note { max-width: 42rem; margin: 0 auto 1.5rem; }
+.instagram-embed-wrap { width: min(100%, 33.75rem); margin: 0 auto; }
+.instagram-embed-wrap .instagram-media { width: 100% !important; min-width: 0 !important; margin: 0 auto !important; border: 1px solid var(--color-sand) !important; border-radius: 1rem !important; box-shadow: 0 8px 26px rgb(36 92 97 / 8%) !important; }
+.instagram-fallback { padding: 1.5rem; }
+.instagram-fallback a { color: var(--color-teal-deep); font-weight: 700; }
+.instagram-note { margin-top: 1rem; color: #667; font-size: .9rem; }
 .site-footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: 78rem; margin: 0 auto 1.5rem; }
 .brand--footer { color: white; }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; }
