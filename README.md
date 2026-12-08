@@ -23,3 +23,12 @@ Sitio web académico para Coral Nail Studio, desarrollado por el Grupo E para la
 Abre esta carpeta en Visual Studio Code y ejecuta `index.html` con la extensión Live Server, o ábrelo directamente en un navegador.
 
 Los precios publicados en `precios.html` se transcribieron del catálogo de WhatsApp recibido. El horario es de lunes a sábado, de 8:00 a. m. a 5:00 p. m. La solicitud de reserva queda pendiente hasta que la clienta confirme por WhatsApp.
+
+
+## Entrega académica
+
+- Listado de integrantes y números de cuenta: `integrantes.txt`.
+- Documento Word del equipo: `Integrantes_Grupo_E_Coral_Nail_Studio.docx`.
+- Repositorio: https://github.com/CarlosHernandez18A/coral-nail-studio
+- URL prevista de GitHub Pages (pendiente de activar): https://carloshernandez18a.github.io/coral-nail-studio/
+- Video de presentación: https://www.youtube.com/watch?v=u8Hz1KZhuzY

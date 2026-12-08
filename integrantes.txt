@@ -1,0 +1,16 @@
+UNIVERSIDAD CATÓLICA DE HONDURAS
+Nuestra Señora Reina de la Paz
+Asignatura: Desarrollo de Portales Web
+Ingeniero: Orlando Betancourth
+Proyecto: Página web Grupo E Coral Nail Studio
+Fecha de entrega: 8 de diciembre de 2026
+
+INTEGRANTES DEL GRUPO E
+Carlos Alberto Hernandez Argueta | Cuenta: 0107200602189 | GitHub: @CarlosHernandez18A | Coordinador
+Erick Johan Baiza Arévalo | Cuenta: 0801200712696 | GitHub: @ErickBza | Integrante
+Jose Samuel Zavala Zuniga | Cuenta: 0801200312530 | GitHub: @JossZavalaz | Integrante
+Luis José Calix Galdamez | Cuenta: 0209200601960 | GitHub: @Calixxs | Integrante
+
+Repositorio: https://github.com/CarlosHernandez18A/coral-nail-studio
+URL prevista de GitHub Pages (pendiente de activar): https://carloshernandez18a.github.io/coral-nail-studio/
+Video de presentación: https://www.youtube.com/watch?v=u8Hz1KZhuzY
