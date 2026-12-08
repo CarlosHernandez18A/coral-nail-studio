@@ -28,7 +28,7 @@ Los precios publicados en `precios.html` se transcribieron del catálogo de What
 ## Entrega académica
 
 - Listado de integrantes y números de cuenta: `integrantes.txt`.
-- Documento Word del equipo: `Integrantes_Grupo_E_Coral_Nail_Studio.docx`.
+- Documento PDF del equipo: `Integrantes_Grupo_E_Coral_NailStudio.pdf`.
 - Repositorio: https://github.com/CarlosHernandez18A/coral-nail-studio
-- URL prevista de GitHub Pages (pendiente de activar): https://carloshernandez18a.github.io/coral-nail-studio/
+- Sitio publicado en GitHub Pages: https://carloshernandez18a.github.io/coral-nail-studio/
 - Video de presentación: https://www.youtube.com/watch?v=u8Hz1KZhuzY
