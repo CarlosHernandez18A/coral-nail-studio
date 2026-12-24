@@ -363,3 +363,81 @@
     });
 
 })();
+
+// Slides de la galería
+(function () {
+  const slider = document.getElementById("gallerySlider");
+  if (!slider) return;
+
+  const items = slider.querySelectorAll(".gallery-item");
+  const prevBtn = document.getElementById("galleryPrev");
+  const nextBtn = document.getElementById("galleryNext");
+  const dots = document.getElementById("galleryDots");
+  const previewImg = document.getElementById("previewImg");
+
+  let page = 0;
+  let perPage = getPerPage();
+
+  // Fotos por página según el ancho (2 filas)
+  function getPerPage() {
+    if (window.innerWidth <= 520) return 4;
+    if (window.innerWidth <= 760) return 6;
+    return 8;
+  }
+
+  function showPage(newPage) {
+    const totalPages = Math.ceil(items.length / perPage);
+    if (newPage < 0 || newPage >= totalPages) return;
+    page = newPage;
+
+    const start = page * perPage;
+    const end = start + perPage;
+
+    for (let i = 0; i < items.length; i++) {
+      items[i].hidden = i < start || i >= end;
+    }
+
+    const firstImg = items[start].querySelector("img");
+    previewImg.src = firstImg.getAttribute("src");
+    previewImg.alt = firstImg.alt;
+
+    prevBtn.disabled = page === 0;
+    nextBtn.disabled = page === totalPages - 1;
+
+    dots.innerHTML = "";
+    for (let i = 0; i < totalPages; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "gallery-dot";
+      if (i === page) dot.classList.add("is-active");
+      dot.setAttribute("aria-label", "Página " + (i + 1));
+      dot.addEventListener("click", () => showPage(i));
+      dots.appendChild(dot);
+    }
+  }
+
+  prevBtn.addEventListener("click", () => showPage(page - 1));
+  nextBtn.addEventListener("click", () => showPage(page + 1));
+
+  // Deslizar con el dedo
+  let startX = 0;
+  slider.addEventListener("touchstart", (e) => {
+    startX = e.changedTouches[0].clientX;
+  });
+  slider.addEventListener("touchend", (e) => {
+    const distance = e.changedTouches[0].clientX - startX;
+    if (distance < -50) showPage(page + 1);
+    if (distance > 50) showPage(page - 1);
+  });
+
+  // Recalcular al cambiar el tamaño de la pantalla
+  window.addEventListener("resize", () => {
+    const newPerPage = getPerPage();
+    if (newPerPage === perPage) return;
+    const firstItem = page * perPage;
+    perPage = newPerPage;
+    showPage(Math.floor(firstItem / perPage));
+  });
+
+  showPage(0);
+})();
