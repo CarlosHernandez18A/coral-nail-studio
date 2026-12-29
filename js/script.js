@@ -223,23 +223,49 @@
       }
 
       dateField.setCustomValidity("");
-      placeholder.textContent = "Selecciona una hora";
       timeField.append(placeholder);
-      timeField.disabled = false;
+      timeField.disabled = true;
 
-      for (let hour = 8; hour <= 17; hour += 1) {
-        const option = document.createElement("option");
-        const value = `${String(hour).padStart(2, "0")}:00`;
-        const displayHour = hour % 12 || 12;
-        const period = hour < 12 ? "a. m." : "p. m.";
-        option.value = value;
-        option.textContent = `${displayHour}:00 ${period}`;
-        timeField.append(option);
+      if (!serviceSelect.value) {
+        placeholder.textContent = "Selecciona primero un servicio";
+        return;
       }
+
+      placeholder.textContent = "Buscando horas libres...";
+      const consulta = dateField.value + "&servicio=" + serviceSelect.value;
+
+      fetch("/api/horas?fecha=" + consulta)
+        .then((respuesta) => respuesta.json())
+        .then((datos) => {
+          // Ignorar la respuesta si la clienta ya cambió la fecha o el servicio
+          if (consulta !== dateField.value + "&servicio=" + serviceSelect.value) return;
+
+          placeholder.textContent = "Selecciona una hora";
+          if (datos.horas.length === 0) placeholder.textContent = "No hay horas libres ese día";
+          timeField.length = 1;
+
+          for (const value of datos.horas) {
+            const hour = Number(value.slice(0, 2));
+            let displayHour = hour;
+            let period = "a. m.";
+            if (hour >= 12) period = "p. m.";
+            if (hour > 12) displayHour = hour - 12;
+
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = displayHour + ":00 " + period;
+            timeField.append(option);
+          }
+          timeField.disabled = datos.horas.length === 0;
+        })
+        .catch(() => {
+          placeholder.textContent = "No se pudieron cargar las horas. Intenta de nuevo.";
+        });
     }
 
     dateField.addEventListener("input", updateAvailableHours);
     dateField.addEventListener("change", updateAvailableHours);
+    serviceSelect.addEventListener("change", updateAvailableHours);
     bookingForm.addEventListener("submit", (event) => {
       if (nextPageField) {
         nextPageField.value = new URL("confirmacion-reserva.html", window.location.href).href;
