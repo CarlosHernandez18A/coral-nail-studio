@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confirmación de recepción de una solicitud de cita para Coral Nail Studio.">
+  <meta name="theme-color" content="#245c61">
+  <title>Citas | Coral Nail Studio</title>
+  <meta name="robots" content="noindex">
+  <script src="js/admin.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" role="status" aria-label="Cargando Coral Nail Studio">
+    <div class="page-loader__content">
+      <img class="page-loader__logo" src="assets/images/logo-coral-nail-studio-recortado.jpg" alt="">
+      <p class="page-loader__name">Coral <span>Nail Studio</span></p>
+      <p class="page-loader__message">Preparando tu momento de belleza</p>
+      <span class="page-loader__track" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Coral Nail Studio, inicio">
+      <img class="brand__logo" src="assets/images/logo-coral-nail-studio-recortado.jpg" alt="">
+      <span class="brand__text"><span class="brand__name">CORAL</span><span class="brand__subtitle">Nail Studio</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a><a href="reservas.html" aria-current="page">Reservas</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <section class="page-hero">
+      <p class="eyebrow">Solo para el salón</p>
+      <h1>Citas</h1>
+    </section>
+    <section class="content-section narrow-section">
+      <form id="adminLogin">
+        <label for="adminKey">Clave</label>
+        <input id="adminKey" type="password" required>
+        <button class="button" type="submit">Entrar</button>
+      </form>
+      <p id="adminMessage" role="alert"></p>
+      <div id="adminList"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="brand brand--footer" href="index.html" aria-label="Coral Nail Studio, inicio"><span class="brand__name">CORAL</span><span class="brand__subtitle">Nail Studio</span></a>
+      <nav class="footer-nav" aria-label="Navegación del pie de página"><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="reservas.html">Reservas</a><a href="contacto.html">Contacto</a></nav>
+      <a class="footer-social" href="https://www.instagram.com/coralnailstudio.hn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <p class="site-footer__copyright">© <span id="year"></span> Coral Nail Studio</p>
+  </footer>
+</body>
+</html>

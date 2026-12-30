@@ -44,7 +44,7 @@ export async function onRequestPost(context) {
     "OR (estado = 'pendiente' AND vence > ?6)) " +
     "AND inicio < strftime('%Y-%m-%d %H:%M', ?3, '+' || servicios.duracion || ' minutes') " +
     "AND fin > ?3)"
-  ).bind(nombre, datos.telefono, inicio, ahora + 15 * 60, datos.servicio, ahora, VERSION_TERMINOS).run();
+  ).bind(nombre, datos.telefono, inicio, ahora + 60 * 60, datos.servicio, ahora, VERSION_TERMINOS).run();
 
   if (resultado.meta.changes === 0) {
     return Response.json({ error: "Esa hora ya no está disponible" }, { status: 409 });

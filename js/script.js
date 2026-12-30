@@ -290,7 +290,10 @@
             updateAvailableHours();
             return;
           }
-          window.location.href = "confirmacion-reserva.html?fecha=" + datos.fecha + "&hora=" + datos.hora;
+          const servicio = serviceSelect.options[serviceSelect.selectedIndex].text;
+          sessionStorage.setItem("mensajeCita", "Hola, soy " + datos.nombre + ". Reservé: " + servicio +
+            ", el " + datos.fecha + " a las " + datos.hora + ". ¿Me envían las cuentas para el adelanto?");
+          window.location.href = "confirmacion-reserva.html";
         })
         .catch(() => {
           message.textContent = "No se pudo guardar la cita. Intenta de nuevo.";
@@ -476,7 +479,8 @@
   const link = document.getElementById("confirmationWhatsApp");
   if (!link) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const text = "Hola, reservé una cita para el " + params.get("fecha") + " a las " + params.get("hora") + ".";
+  const text = sessionStorage.getItem("mensajeCita");
+  if (!text) return;
+
   link.href = "https://wa.me/50488143409?text=" + encodeURIComponent(text);
 })();
