@@ -174,14 +174,8 @@
   const previewName = document.getElementById("servicePreviewName");
   const previewDescription = document.getElementById("servicePreviewDescription");
   const previewPrice = document.getElementById("servicePreviewPrice");
-  const nameField = document.getElementById("serviceNameField");
-  const priceField = document.getElementById("servicePriceField");
-  const descriptionField = document.getElementById("serviceDescriptionField");
-  const emailField = document.getElementById("bookingEmail");
   const phoneField = document.getElementById("bookingPhone");
-  const replyToField = document.getElementById("bookingReplyTo");
   const bookingForm = document.querySelector(".booking-form");
-  const nextPageField = document.getElementById("bookingNextPage");
   const dateField = document.getElementById("bookingDate");
   const timeField = document.getElementById("bookingTime");
 
@@ -267,19 +261,41 @@
     dateField.addEventListener("change", updateAvailableHours);
     serviceSelect.addEventListener("change", updateAvailableHours);
     bookingForm.addEventListener("submit", (event) => {
-      if (nextPageField) {
-        nextPageField.value = new URL("confirmacion-reserva.html", window.location.href).href;
-      }
-      const selectedDate = dateField.value ? new Date(`${dateField.value}T12:00:00`) : null;
-      if (!selectedDate || selectedDate.getDay() === 0 || !timeField.value) {
-        event.preventDefault();
-        if (selectedDate?.getDay() === 0) {
-          dateField.setCustomValidity("Selecciona un día de lunes a sábado.");
-          dateField.reportValidity();
-        } else {
-          timeField.reportValidity();
-        }
-      }
+      event.preventDefault();
+
+      const message = document.getElementById("bookingMessage");
+      const button = document.getElementById("bookingSubmit");
+      const datos = {
+        nombre: document.getElementById("bookingName").value,
+        telefono: phoneField.value,
+        servicio: serviceSelect.value,
+        fecha: dateField.value,
+        hora: timeField.value,
+        acepta: document.getElementById("bookingTerms").checked
+      };
+
+      message.textContent = "";
+      button.disabled = true;
+
+      fetch("/api/reservas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+      })
+        .then((respuesta) => respuesta.json())
+        .then((resultado) => {
+          if (resultado.error) {
+            message.textContent = resultado.error;
+            button.disabled = false;
+            updateAvailableHours();
+            return;
+          }
+          window.location.href = "confirmacion-reserva.html?fecha=" + datos.fecha + "&hora=" + datos.hora;
+        })
+        .catch(() => {
+          message.textContent = "No se pudo guardar la cita. Intenta de nuevo.";
+          button.disabled = false;
+        });
     });
   }
 
@@ -292,22 +308,9 @@
     previewName.textContent = service.name;
     previewDescription.textContent = service.description;
     previewPrice.textContent = service.price;
-    nameField.value = service.name;
-    priceField.value = service.emailPrice;
-    descriptionField.value = service.description;
     servicePreview.hidden = false;
   });
 
-  if (emailField && replyToField) {
-    emailField.addEventListener("input", () => {
-      replyToField.value = emailField.value;
-    });
-    if (bookingForm) {
-      bookingForm.addEventListener("submit", () => {
-        replyToField.value = emailField.value;
-      });
-    }
-  }
 })();
 
 // Menú desplegable
@@ -466,4 +469,14 @@
   });
 
   showPage(0);
+})();
+
+// Botón de WhatsApp en la confirmación
+(function () {
+  const link = document.getElementById("confirmationWhatsApp");
+  if (!link) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const text = "Hola, reservé una cita para el " + params.get("fecha") + " a las " + params.get("hora") + ".";
+  link.href = "https://wa.me/50488143409?text=" + encodeURIComponent(text);
 })();

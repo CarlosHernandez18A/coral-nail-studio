@@ -1,6 +1,9 @@
 import { onRequestGet as obtenerHoras } from "./horas.js";
 
-// POST /api/reservas  { nombre, telefono, servicio, fecha, hora }
+// Cambiar la versión cuando cambien los términos
+const VERSION_TERMINOS = "2026-12-29";
+
+// POST /api/reservas  { nombre, telefono, servicio, fecha, hora, acepta }
 export async function onRequestPost(context) {
   const db = context.env.DB;
   let datos;
@@ -13,6 +16,10 @@ export async function onRequestPost(context) {
   const nombre = String(datos.nombre || "").trim();
   if (nombre.length < 3 || !/^\d{8}$/.test(datos.telefono)) {
     return Response.json({ error: "Revisa tu nombre y teléfono" }, { status: 400 });
+  }
+
+  if (datos.acepta !== true) {
+    return Response.json({ error: "Debes aceptar los términos" }, { status: 400 });
   }
 
   // La hora debe estar en la lista de horas libres
@@ -30,14 +37,14 @@ export async function onRequestPost(context) {
 
   // Una sola instrucción: revisa el cruce y guarda, así no entran dos a la vez
   const resultado = await db.prepare(
-    "INSERT INTO citas (nombre, telefono, servicio, inicio, fin, vence) " +
-    "SELECT ?1, ?2, id, ?3, strftime('%Y-%m-%d %H:%M', ?3, '+' || duracion || ' minutes'), ?4 " +
+    "INSERT INTO citas (nombre, telefono, servicio, inicio, fin, vence, terminos_version, aceptado_en) " +
+    "SELECT ?1, ?2, id, ?3, strftime('%Y-%m-%d %H:%M', ?3, '+' || duracion || ' minutes'), ?4, ?7, datetime('now') " +
     "FROM servicios WHERE id = ?5 AND NOT EXISTS (" +
     "SELECT 1 FROM citas WHERE (estado IN ('confirmada', 'completada') " +
     "OR (estado = 'pendiente' AND vence > ?6)) " +
     "AND inicio < strftime('%Y-%m-%d %H:%M', ?3, '+' || servicios.duracion || ' minutes') " +
     "AND fin > ?3)"
-  ).bind(nombre, datos.telefono, inicio, ahora + 15 * 60, datos.servicio, ahora).run();
+  ).bind(nombre, datos.telefono, inicio, ahora + 15 * 60, datos.servicio, ahora, VERSION_TERMINOS).run();
 
   if (resultado.meta.changes === 0) {
     return Response.json({ error: "Esa hora ya no está disponible" }, { status: 409 });

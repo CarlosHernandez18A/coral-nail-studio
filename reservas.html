@@ -71,28 +71,14 @@
         <div class="booking-intro">
           <p class="eyebrow">Reserva tu espacio</p>
           <h2>Cuéntanos qué servicio deseas</h2>
-          <p>Completa tus datos y elige una opción del catálogo. El equipo se comunicará contigo para confirmar disponibilidad.</p>
+          <p>Completa tus datos y elige una opción del catálogo. Solo verás las horas libres.</p>
         </div>
 
-        <form class="booking-form" action="https://formsubmit.co/studiocoralnail@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Nueva solicitud de cita | Coral Nail Studio">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_autoresponse" value="Hola, recibimos tu solicitud de cita en Coral Nail Studio. La cita aún está pendiente. Debes confirmar tu reserva por WhatsApp al +504 8814-3409 para que se lleve a cabo. Si no la confirmas, la solicitud se cancelará. ¡Gracias por elegirnos!">
-          <input type="hidden" name="_next" id="bookingNextPage" value="">
-          <input type="text" name="_honey" class="booking-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_replyto" id="bookingReplyTo">
-          <input type="hidden" name="servicio_nombre" id="serviceNameField">
-          <input type="hidden" name="servicio_precio" id="servicePriceField">
-          <input type="hidden" name="servicio_descripcion" id="serviceDescriptionField">
-
+        <form class="booking-form">
           <div class="booking-fields">
             <div class="form-field">
               <label for="bookingName">Nombre completo</label>
               <input id="bookingName" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
-            </div>
-            <div class="form-field">
-              <label for="bookingEmail">Correo electrónico</label>
-              <input id="bookingEmail" name="email" type="email" autocomplete="email" placeholder="tunombre@correo.com" required>
             </div>
             <div class="form-field">
               <label for="bookingPhone">Número de teléfono</label>
@@ -136,11 +122,12 @@
           </article>
 
           <label class="booking-policy">
-            <input type="checkbox" name="politica_confirmacion_whatsapp" value="Acepto confirmar por WhatsApp" required>
-            <span>Entiendo que mi solicitud no confirma la cita. Debo confirmar la reserva por WhatsApp para que se lleve a cabo; de lo contrario, se cancelará.</span>
+            <input type="checkbox" id="bookingTerms" required>
+            <span>Acepto los <a href="terminos.html" target="_blank">términos y condiciones</a> y entiendo que el adelanto solo se devuelve si cancelo con al menos 24 horas de anticipación.</span>
           </label>
-          <button class="button booking-submit" type="submit">Enviar solicitud de cita</button>
-          <p class="booking-note">Horario de atención: lunes a sábado, de 8:00 a. m. a 5:00 p. m. Recibirás un correo para confirmar la recepción de tu solicitud. La cita se realizará únicamente después de confirmar por <a href="https://wa.me/50488143409" target="_blank" rel="noopener noreferrer">WhatsApp de Coral Nail Studio</a>.</p>
+          <p id="bookingMessage" role="alert"></p>
+          <button class="button booking-submit" id="bookingSubmit" type="submit">Reservar cita</button>
+          <p class="booking-note">Horario de atención: lunes a sábado, de 8:00 a. m. a 5:00 p. m.</p>
         </form>
       </div>
     </section>
